@@ -1,19 +1,17 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.util;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz;
 
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.DRIVE_FORWARD_KD;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.DRIVE_FORWARD_KP;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL_CPR;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL_NECTAR;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL_POLLEN;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_LEFT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_RIGHT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.HEADING_KD;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.HEADING_KP;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.STRAFE_KD;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.STRAFE_KP;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.tunerTypes;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_LEFT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_RIGHT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.DRIVE_FORWARD_KD;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.DRIVE_FORWARD_KP;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL_CPR;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_LEFT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_RIGHT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.HEADING_KD;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.HEADING_KP;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.STRAFE_KD;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.STRAFE_KP;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.tunerTypes;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.convertToRPM;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.curDistanceX;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.curDistanceY;
@@ -26,7 +24,8 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.ForwardPID;
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.HeadingPID;
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.StrafePID;
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.shooterSystem.FlywheelMechanism;
+import org.firstinspires.ftc.teamcode.Scrimmage.mechanisms.FlywheelMechanism;
+import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
 
 import java.util.Objects;
 
@@ -36,9 +35,6 @@ public class GlobalTuning extends OpMode {
     HeadingPID headingPID = new HeadingPID(HEADING_KP,HEADING_KD);
     ForwardPID forwardPID = new ForwardPID(DRIVE_FORWARD_KP,DRIVE_FORWARD_KD);
     StrafePID strafePID = new StrafePID(STRAFE_KP,STRAFE_KD);
-    FlywheelMechanism flywheelPollen = new FlywheelMechanism(FLYWHEEL_POLLEN);
-
-    FlywheelMechanism flywheelNectar = new FlywheelMechanism(FLYWHEEL_NECTAR);
 
     BotConstants constants = new BotConstants();
 
@@ -104,9 +100,6 @@ public class GlobalTuning extends OpMode {
         headingPID.init(hardwareMap);
         forwardPID.init(hardwareMap);
         strafePID.init(hardwareMap);
-        flywheelPollen.init(hardwareMap);
-
-        flywheelNectar.init(hardwareMap);
 
         constants.initMotors(hardwareMap);
         constants.initIMU(hardwareMap);
@@ -314,45 +307,17 @@ public class GlobalTuning extends OpMode {
 
             case "FLYWHEEL_P+FF":
 
-                if(gamepad1.guide){
-                    flywheel = flywheelNectar;
-                }
-                else {
-                    flywheel = flywheelPollen;
-                }
 
-                if(runFlywheel){
-                    flywheel.runFlywheelController(targetVelocity,kV,kS,kP);
-                }
-                else{
-                    flywheel.runFlywheelController(0,kV,kS,kP);
-                }
 
-                telemetry.addData("Current velocity", convertToRPM(flywheel.getCurrentVelocity(),FLYWHEEL_CPR));
                 telemetry.addData("Target velocity", targetVelocity);
 
                 break;
 
             case "FLYWHEEL_PIDF":
 
-                if(gamepad1.guide){
-                    flywheel = flywheelNectar;
-                }
-                else {
-                    flywheel = flywheelPollen;
-                }
 
 
-                if(runFlywheel){
-                    flywheel.runPedroFlywheel(kP,kS,targetVelocity);
-                }
-                else{
-                    flywheel.runPedroFlywheel(kP,kS,0);
-                }
 
-                telemetry.addData("Current velocity", flywheel.getCurrentVelocity());
-                telemetry.addData("Target velocity", targetVelocity);
-                telemetry.addData("which flywheel", flywheel);
 
                 break;
 

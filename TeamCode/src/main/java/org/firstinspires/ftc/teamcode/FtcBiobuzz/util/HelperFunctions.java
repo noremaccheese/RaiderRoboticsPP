@@ -1,12 +1,12 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.util;
 
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.DRIVE_WHEEL_CIRCUMFERENCE;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.CPR;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_LEFT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_RIGHT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.imu;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_LEFT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_RIGHT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.DRIVE_WHEEL_CIRCUMFERENCE;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.CPR;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_LEFT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_RIGHT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.imu;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
@@ -43,7 +43,6 @@ public class HelperFunctions {
         double distance = DRIVE_WHEEL_CIRCUMFERENCE * revolutions;
 
         return distance;
-
     }
 
     public static double curDistanceY(){

@@ -1,28 +1,28 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop;
 
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL_POLLEN;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.INTAKE;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL1;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.INTAKE;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.shooterSystem.ShooterV1;
+import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
+import org.firstinspires.ftc.teamcode.Scrimmage.mechanisms.ShootingSystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp
+@Disabled
 
 public class FoundationTeleop extends OpMode {
     double kV = 0.6;
     boolean hasPressed = false;
     private Follower follower;
     private BotConstants constants = new BotConstants();
-    private ShooterV1 shooter = new ShooterV1(FLYWHEEL_POLLEN);
+    private final ShootingSystem shooter = new ShootingSystem();
     double intakePower = 0;
     double transferPower = 0;
     private double[] stepSizes = {5,10,50,100};
@@ -36,7 +36,6 @@ public class FoundationTeleop extends OpMode {
     public void init() {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
-        shooter.init(hardwareMap);
         constants.initMotors(hardwareMap);
         telemetry.addLine("Init complete");
     }
@@ -80,8 +79,6 @@ public class FoundationTeleop extends OpMode {
             hasPressed = false;
         }
 
-
-        shooter.update(gamepad1);
 
         if(gamepad1.left_bumper){
             intakePower = -0.5;

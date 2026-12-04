@@ -1,30 +1,31 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.shooterSystem;
+package org.firstinspires.ftc.teamcode.Scrimmage.mechanisms;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
+import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.InterpLUT;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
 
 
-public class ShooterV1 {
-    DcMotorEx flywheelMotor;
-
+public class ShootingSystem {
+    boolean redAlliance = true;
     FlywheelMechanism flywheel;
+    double [][] hivePosition = {
+            {60,48}, //red lower
+            {60,94}, //red upper
+            {60,48}, //blue lower
+            {84, 94} // blue upper
+    };
 
-    public ShooterV1(DcMotorEx flywheelMotor){
-        this.flywheelMotor = flywheelMotor;
-        this.flywheel = new FlywheelMechanism(flywheelMotor);
-
-    }
-
-    BotConstants constants = new BotConstants();
     double intakePower, servoPower, transferPower, targetFlywheelVelocity, targetVelocity;
 
+    double [][] flywheelLUT ={
+            {0,0}
+    };
+
     InterpLUT interpLUT = new InterpLUT();
-    OdoInfo info = new OdoInfo();
 
 
     public void setTargetVelocity(double targetVelocity){
@@ -39,10 +40,8 @@ public class ShooterV1 {
 
     shooterState state = shooterState.IDLE;
 
-
-    public void init(HardwareMap h){
-        constants.initMotors(h);
-        flywheel.init(h);
+    public void setRedAlliance(boolean redAlliance){
+        this.redAlliance = redAlliance;
     }
 
     public double flywheelVelocity(){
@@ -52,6 +51,9 @@ public class ShooterV1 {
     public void setState(shooterState state){
         this.state = state;
     }
+
+    Hood hood = new Hood();
+
 
     public void runShooter(){
 
@@ -94,21 +96,53 @@ public class ShooterV1 {
     }
 
 
-    public void update(Gamepad gamepad){
+    public double calculateDistance(double x, double y){
 
-        if(gamepad.a && state == shooterState.IDLE){
+
+        byte whichRow = 0;
+
+        if(!redAlliance){
+            whichRow += 2;
+        }
+        if(x > 72){
+            whichRow += 1;
+        }
+
+
+        double dx = hivePosition[whichRow][0] - x;
+        double dy = hivePosition[whichRow][1] - y;
+
+        return Math.sqrt(dx*dx + dy*dy);
+    }
+
+
+    public void update(Gamepad gamepad, double x, double y){
+        hood.setRedAlliance(redAlliance);
+
+
+        if(gamepad.b){
+            targetVelocity = interpLUT.interpolateLUT(flywheelLUT, calculateDistance(x,y));
+            hood.runHood(x,y);
+        }
+
+
+        if((gamepad.b || gamepad.a) && state == shooterState.IDLE){
             state = shooterState.SPINNING_UP;
         }
-        else if(!gamepad.a){
+        else if(!(gamepad.b || gamepad.a)){
             state = shooterState.IDLE;
         }
 
 
         runShooter();
-        flywheel.runPedroFlywheel(0.0015,0.0002,targetFlywheelVelocity);
+        flywheel.runPedroFlywheel(0.0015 *100,0.0002 *100,targetFlywheelVelocity, 100);
         //flywheel.runFlywheelController(targetFlywheelVelocity,kV,0,0);
 
+    }
 
+    public void updateAuto(){
+        runShooter();
+        flywheel.runPedroFlywheel(0.0015 * 100,0.0002 *100,targetFlywheelVelocity,100);
     }
 
     public double intakePower(){
@@ -131,17 +165,9 @@ public class ShooterV1 {
         return  servoPower;
     }
 
+    public shooterState getState(){return state;}
 
-    public double targetFlywheelVelocity(){
-        double[][] velocityLUT =
-                {
-                        {0,0},
-                        {0,0},
-                        {0,0}
-                };
 
-        return interpLUT.interpolateLUT(velocityLUT, info.distanceToHive());
-    }
 
 
 

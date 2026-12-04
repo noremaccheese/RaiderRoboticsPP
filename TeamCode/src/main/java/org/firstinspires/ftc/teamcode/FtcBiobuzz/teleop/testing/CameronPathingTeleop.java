@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop.testing;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.CameronPathing.FollowerC;
 
+@Disabled
 public class CameronPathingTeleop extends OpMode {
     FollowerC followerC = new FollowerC();
     private enum opmodeType{

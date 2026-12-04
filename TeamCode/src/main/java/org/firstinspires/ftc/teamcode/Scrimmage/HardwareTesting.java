@@ -1,5 +1,6 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop.testing;
+package org.firstinspires.ftc.teamcode.Scrimmage;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -13,7 +14,7 @@ import com.qualcomm.robotcore.hardware.TouchSensor;
 import java.util.Map;
 import java.util.Set;
 
-@TeleOp(name="Hardware Testing")
+@TeleOp
 public class HardwareTesting extends OpMode {
     private Map.Entry<String, DcMotor>[] motors    = new Map.Entry[0];
     private Map.Entry<String, Servo  >[] servos    = new Map.Entry[0];

@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.shooterMath;
 
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL_CIRCUMFERENCE;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL_CIRCUMFERENCE;
 
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
 

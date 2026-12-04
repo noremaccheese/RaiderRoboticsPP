@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop.testing;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 
-@TeleOp
+@Disabled
     public class ServoTester extends OpMode {
 
     CRServo servo;

@@ -2,8 +2,8 @@ package org.firstinspires.ftc.teamcode.CameronPathing.PIDs;
 
 
 
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.CPR;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.DRIVE_RPM;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.CPR;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.DRIVE_RPM;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.convertRPMToPower;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.curDistanceX;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.getVelocity;
@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
+import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
 
 public class StrafePID {
 

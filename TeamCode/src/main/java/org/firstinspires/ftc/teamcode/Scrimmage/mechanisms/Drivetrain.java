@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems;
+package org.firstinspires.ftc.teamcode.Scrimmage.mechanisms;
 
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_LEFT;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_RIGHT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_LEFT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_RIGHT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_LEFT;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_RIGHT;
 
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.controllers.PIDController;
@@ -11,8 +11,7 @@ import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.CameronPathing.FollowerC;
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
+import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.MathUtil;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.Vector2d;
 
@@ -28,6 +27,13 @@ public class Drivetrain {
     double kP = 0;
     double kD = 0;
 
+    public void setkP(double kP){
+        this.kP = kP;
+    }
+
+    public void setkD(double kD){
+        this.kD = kD;
+    }
 
 
     public Drivetrain(boolean fieldCentric){
@@ -141,7 +147,7 @@ public class Drivetrain {
 
     public double headingPID(double targetHeading, double kP, double kD){
         Controller controller = new PIDController(kP, 0, kD);
-        return controller.calculate(Math.toRadians(targetHeading), follower.pose().heading()) * 100;
+        return controller.calculate(targetHeading, follower.pose().heading()) * 100;
     }
 
 }

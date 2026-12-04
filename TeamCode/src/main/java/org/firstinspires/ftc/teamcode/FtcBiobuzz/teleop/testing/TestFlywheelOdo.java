@@ -1,24 +1,25 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop.testing;
 
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL_POLLEN;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL1;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.shooterSystem.ShooterV1;
+import org.firstinspires.ftc.teamcode.Scrimmage.mechanisms.ShootingSystem;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-
+@Disabled
 public class TestFlywheelOdo extends OpMode {
     boolean hasPressed = false;
     private double[] stepSizes = {5,10,50,100};
     private int stepIndex = 0;
     OdoInfo info = new OdoInfo();
     Follower follower;
-    ShooterV1 shooter = new ShooterV1(FLYWHEEL_POLLEN);
+    ShootingSystem shooter = new ShootingSystem();
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(9, 8.75, 0);
@@ -27,7 +28,6 @@ public class TestFlywheelOdo extends OpMode {
     public void init() {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
-        shooter.init(hardwareMap);
         info.init(follower);
         telemetry.addLine("Init complete");
     }
