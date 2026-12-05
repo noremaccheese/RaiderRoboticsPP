@@ -107,7 +107,7 @@ public class ReloadedTeleop extends OpMode {
         telemetry.addData("step size", stepSizes[stepIndex]);
         telemetry.addData("transfer power", transferPower);
         telemetry.addData("Servo power", servoPower);
-        telemetry.addData("Target flywheel velocity", shootingSystem.getTargetFlywheelVelocity());
+        telemetry.addData("Target flywheel velocity", shootingSystem.getTargetVelocity());
         telemetry.update();
 
 

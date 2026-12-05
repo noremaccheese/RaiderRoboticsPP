@@ -19,7 +19,7 @@ public class ShootingSystem {
             {84, 94} // blue upper
     };
 
-    double intakePower, servoPower, transferPower, targetFlywheelVelocity, targetVelocity;
+    double intakePower, servoPower, transferPower, targetFlywheelVelocity, targetVelocity = 3000;
 
     double [][] flywheelLUT ={
             {0,0}
