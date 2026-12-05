@@ -54,7 +54,7 @@ public class ShootingSystem {
 
 
 
-    public void runShooter(){
+    public void runShooter(boolean feedPressed){
 
         switch (state){
 
@@ -71,20 +71,20 @@ public class ShootingSystem {
                 transferPower = 0;
                 intakePower = 0;
                 servoPower = 0;
-                if(Math.abs(targetFlywheelVelocity- flywheelVelocity()) < 50){
+                if(Math.abs(targetFlywheelVelocity - flywheelVelocity()) < 50 && feedPressed){
                     state = shooterState.SHOOTING;
                 }
 
                 break;
 
 
-            case  SHOOTING:
+            case SHOOTING:
 
                 targetFlywheelVelocity = targetVelocity;
                 transferPower = 1;
                 intakePower = 1;
                 servoPower = 1;
-                if(Math.abs(targetFlywheelVelocity - flywheelVelocity()) > 50){
+                if(!feedPressed || Math.abs(targetFlywheelVelocity - flywheelVelocity()) > 150){
                     state = shooterState.SPINNING_UP;
                 }
 
@@ -118,10 +118,10 @@ public class ShootingSystem {
     public void update(Gamepad gamepad, double x, double y){
 
 
-        if(gamepad.b){
-            targetVelocity = interpLUT.interpolateLUT(flywheelLUT, calculateDistance(x,y));
-
-        }
+        // Uncomment this once you add real {distance, velocity} pairs to flywheelLUT
+        // if(gamepad.b){
+        //     targetVelocity = interpLUT.interpolateLUT(flywheelLUT, calculateDistance(x,y));
+        // }
 
 
         if((gamepad.b || gamepad.a) && state == shooterState.IDLE){
@@ -132,14 +132,14 @@ public class ShootingSystem {
         }
 
 
-        runShooter();
+        runShooter(gamepad.b);
         flywheel.runPedroFlywheel(0.0001,0.0002,targetFlywheelVelocity);
         //flywheel.runFlywheelController(targetFlywheelVelocity,kV,0,0);
 
     }
 
     public void updateAuto(){
-        runShooter();
+        runShooter(true);
         flywheel.runPedroFlywheel(0.0001 ,0.0002,targetFlywheelVelocity);
     }
 
