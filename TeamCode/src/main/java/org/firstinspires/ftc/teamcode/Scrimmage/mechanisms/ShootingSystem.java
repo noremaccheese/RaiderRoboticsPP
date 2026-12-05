@@ -54,7 +54,7 @@ public class ShootingSystem {
 
 
 
-    public void runShooter(boolean feedPressed){
+    public void runShooter(){
 
         switch (state){
 
@@ -71,7 +71,7 @@ public class ShootingSystem {
                 transferPower = 0;
                 intakePower = 0;
                 servoPower = 0;
-                if(Math.abs(targetFlywheelVelocity - flywheelVelocity()) < 50 && feedPressed){
+                if(Math.abs(targetFlywheelVelocity - flywheelVelocity()) < 50 ){
                     state = shooterState.SHOOTING;
                 }
 
@@ -84,7 +84,7 @@ public class ShootingSystem {
                 transferPower = 1;
                 intakePower = 1;
                 servoPower = 1;
-                if(!feedPressed || Math.abs(targetFlywheelVelocity - flywheelVelocity()) > 150){
+                if( Math.abs(targetFlywheelVelocity - flywheelVelocity()) > 50){
                     state = shooterState.SPINNING_UP;
                 }
 
@@ -132,14 +132,14 @@ public class ShootingSystem {
         }
 
 
-        runShooter(gamepad.b);
+        runShooter();
         flywheel.runPedroFlywheel(0.0001,0.0002,targetFlywheelVelocity);
         //flywheel.runFlywheelController(targetFlywheelVelocity,kV,0,0);
 
     }
 
     public void updateAuto(){
-        runShooter(true);
+        runShooter();
         flywheel.runPedroFlywheel(0.0001 ,0.0002,targetFlywheelVelocity);
     }
 
