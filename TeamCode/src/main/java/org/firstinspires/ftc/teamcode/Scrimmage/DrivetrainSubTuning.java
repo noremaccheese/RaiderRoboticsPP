@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @TeleOp
 public class DrivetrainSubTuning extends OpMode {
     Follower follower;
-    Drivetrain drivetrain = new Drivetrain(true);
+    Drivetrain drivetrain = new Drivetrain(false);
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose start = poseFactory.of(9, 8.75, 0);
     double kP = 0;
@@ -79,6 +79,10 @@ public class DrivetrainSubTuning extends OpMode {
 
         telemetry.addData("kP", kP);
         telemetry.addData("kD", kD);
+        telemetry.addData("target heading", drivetrain.getTargetHeading());
+        telemetry.addData("cur heading", drivetrain.getHeading());
+
+
         telemetry.update();
 
     }

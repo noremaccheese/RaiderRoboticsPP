@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
 
 public class ShootingSystem {
     boolean redAlliance = true;
-    FlywheelMechanism flywheel;
+    FlywheelMechanism flywheel = new FlywheelMechanism();
     double [][] hivePosition = {
             {60,48}, //red lower
             {60,94}, //red upper
@@ -52,7 +52,6 @@ public class ShootingSystem {
         this.state = state;
     }
 
-    Hood hood = new Hood();
 
 
     public void runShooter(){
@@ -83,7 +82,7 @@ public class ShootingSystem {
 
                 targetFlywheelVelocity = targetVelocity;
                 transferPower = 1;
-                intakePower = 0.5;
+                intakePower = 1;
                 servoPower = 1;
                 if(Math.abs(targetFlywheelVelocity - flywheelVelocity()) > 50){
                     state = shooterState.SPINNING_UP;
@@ -117,12 +116,11 @@ public class ShootingSystem {
 
 
     public void update(Gamepad gamepad, double x, double y){
-        hood.setRedAlliance(redAlliance);
 
 
         if(gamepad.b){
             targetVelocity = interpLUT.interpolateLUT(flywheelLUT, calculateDistance(x,y));
-            hood.runHood(x,y);
+
         }
 
 
@@ -135,14 +133,14 @@ public class ShootingSystem {
 
 
         runShooter();
-        flywheel.runPedroFlywheel(0.0015 *100,0.0002 *100,targetFlywheelVelocity, 100);
+        flywheel.runPedroFlywheel(0.0001,0.0002,targetFlywheelVelocity);
         //flywheel.runFlywheelController(targetFlywheelVelocity,kV,0,0);
 
     }
 
     public void updateAuto(){
         runShooter();
-        flywheel.runPedroFlywheel(0.0015 * 100,0.0002 *100,targetFlywheelVelocity,100);
+        flywheel.runPedroFlywheel(0.0001 ,0.0002,targetFlywheelVelocity);
     }
 
     public double intakePower(){

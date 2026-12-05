@@ -1,5 +1,9 @@
 package org.firstinspires.ftc.teamcode.Scrimmage.teleop;
 
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.INTAKE;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.TRANSFER_MOTOR;
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.TRANSFER_SERVO;
+
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -12,11 +16,16 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
 public class ReloadedTeleop extends OpMode {
-    Drivetrain drivetrain = new Drivetrain(true);
+    Drivetrain drivetrain = new Drivetrain(false);
     ShootingSystem shootingSystem = new ShootingSystem();
     BotConstants botConstants = new BotConstants();
+    boolean hasPressed = false;
     Follower follower;
 
+    double intakePower = 0;
+    double transferPower = 0;
+    private double[] stepSizes = {5,10,50,100};
+    private int stepIndex = 0;
     @Override
     public void init() {
         botConstants.initMotors(hardwareMap);
@@ -34,13 +43,71 @@ public class ReloadedTeleop extends OpMode {
 
         Pose pose = follower.pose();
 
+
+
+
+        if(gamepad1.right_trigger >= 0.5 && !hasPressed){
+            shootingSystem.setTargetVelocity(shootingSystem.getTargetVelocity() + 50);
+            //kV += stepSizes[stepIndex];
+            hasPressed = true;
+        }
+        if(gamepad1.left_trigger >= 0.5 && !hasPressed){
+            shootingSystem.setTargetVelocity(shootingSystem.getTargetVelocity() - 50);
+            //kV -= stepSizes[stepIndex];
+            hasPressed = true;
+        }
+
+        if(gamepad1.dpad_up && !hasPressed){
+            stepIndex = stepIndex >= stepSizes.length - 1? stepSizes.length - 1: stepIndex + 1;
+            hasPressed = true;
+        }
+        else if(gamepad1.dpad_down && !hasPressed){
+            stepIndex = stepIndex <= 0 ? 0: stepIndex - 1;
+            hasPressed = true;
+        }
+
+        if((gamepad1.left_trigger < 0.5 && gamepad1.right_trigger < 0.5 && hasPressed && !gamepad1.dpad_up && !gamepad1.dpad_down)){
+            hasPressed = false;
+        }
+
+
+        if(gamepad1.left_bumper){
+            intakePower = -0.5;
+        }
+        else if(gamepad1.right_bumper){
+            intakePower = 1;
+        }
+        else {
+            intakePower = shootingSystem.intakePower();
+        }
+
+
+
+
+
+        double transferPower = gamepad1.x ? -1: shootingSystem.transferPower();
+        double servoPower = shootingSystem.getServoPower();
+
+        INTAKE.setPower(intakePower);
+        TRANSFER_MOTOR.setPower(transferPower);
+        TRANSFER_SERVO.setPower(servoPower);
+
+
+
         drivetrain.driverControlled(gamepad1);
         shootingSystem.update(gamepad1,pose.x(), pose.y());
+
+
+
 
 
         telemetry.addData("x", pose.x());
         telemetry.addData("y", pose.y());
         telemetry.addData("heading", Math.toDegrees(pose.heading()));
+        telemetry.addData("step size", stepSizes[stepIndex]);
+        telemetry.addData("transfer power", transferPower);
+        telemetry.addData("Servo power", servoPower);
+        telemetry.addData("Target flywheel velocity", shootingSystem.getTargetFlywheelVelocity());
         telemetry.update();
 
 

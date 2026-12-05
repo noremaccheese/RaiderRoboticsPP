@@ -86,9 +86,12 @@ public class BotConstants {
         FLOWER_MECH1 = h.get(Servo.class, "flowerMech1");
         FLOWER_MECH2 = h.get(Servo.class, "flowerMech2");
 
-        FLOWER_MECH2.setDirection(Servo.Direction.REVERSE);
+
         F_LEFT.setDirection(DcMotorSimple.Direction.REVERSE);
         B_LEFT.setDirection(DcMotorSimple.Direction.REVERSE);
+        FLYWHEEL2.setDirection(DcMotorSimple.Direction.REVERSE);
+        INTAKE.setDirection(DcMotorSimple.Direction.REVERSE);
+        TRANSFER_MOTOR.setDirection(DcMotorSimple.Direction.REVERSE);
 
         F_LEFT.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         F_RIGHT.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);

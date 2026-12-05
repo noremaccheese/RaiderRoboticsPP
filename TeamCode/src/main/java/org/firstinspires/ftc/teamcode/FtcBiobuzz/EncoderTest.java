@@ -20,6 +20,7 @@ public class EncoderTest extends OpMode {
         pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         pinpoint.resetPosAndIMU();
+        pinpoint.update();
         telemetry.addLine("init complete :"+pinpoint.getDeviceID());
 
     }

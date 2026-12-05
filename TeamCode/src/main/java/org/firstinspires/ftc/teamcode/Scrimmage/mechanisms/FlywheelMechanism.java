@@ -70,11 +70,11 @@ public class FlywheelMechanism {
         return convertToRPM(FLYWHEEL1.getVelocity(), FLYWHEEL_CPR);
     }
 
-    public void runPedroFlywheel(double kP, double kV, double target, double scalar){ //kP 0.0015 kV 0.0002
+    public void runPedroFlywheel(double kP, double kV, double target){ //kP 0.0015 kV 0.0002
         Controller proportional = Controller.proportional(kP);
         Controller ff = Controller.proportionalFeedforward(kV);
         Controller finalController = Controller.sum(proportional, ff);
-        finalController.times(scalar);
+
 
 
 

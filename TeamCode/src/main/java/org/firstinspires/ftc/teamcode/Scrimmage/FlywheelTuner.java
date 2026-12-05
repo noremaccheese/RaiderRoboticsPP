@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Scrimmage;
 
+import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL1;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -119,17 +121,17 @@ public class FlywheelTuner extends OpMode {
             curTargetVelocity = targetVelocity;
         }
 
-        flywheel.runPedroFlywheel(kP,kV,curTargetVelocity, scalar);
+        flywheel.runPedroFlywheel(kP,kV,curTargetVelocity);
 
         telemetry.addData("kP", kP);
         telemetry.addData("kD", kD);
         telemetry.addData("kV", kV);
-        telemetry.addData("scalar", scalar);
         telemetry.addData("Step size", stepSizes[stepIndex]);
         telemetry.addData("Power step size", powerStepSizes[stepIndex]);
         telemetry.addData("scalar step size", scalarStepSizes[stepIndex]);
         telemetry.addData("Target velocity", targetVelocity);
         telemetry.addData("Current target velocity", curTargetVelocity);
+        telemetry.addData("cur velocity", flywheel.getCurrentVelocity());
 
         telemetry.update();
     }

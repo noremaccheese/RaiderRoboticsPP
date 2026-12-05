@@ -20,7 +20,7 @@ public class Drivetrain {
     BotConstants constants = new BotConstants();
     boolean fieldCentric = true;
     double joystickTolerance = 0.1;
-    double deadZone = 0.05;
+    double deadZone = 0.1;
     MathUtil m = new MathUtil();
     Follower follower;
     double targetHeading;
@@ -44,7 +44,7 @@ public class Drivetrain {
     public void init(HardwareMap h, Follower follower){
         constants.initMotors(h);
         try {
-            targetHeading = follower.pose().heading();
+            targetHeading = angleWrapRadian(follower.pose().heading());
         }
         catch (NullPointerException e){
             targetHeading = 0;
@@ -120,23 +120,27 @@ public class Drivetrain {
     public void driverControlled(Gamepad gamepad){
         Vector2d driveVector = smoothDrive(new Vector2d(gamepad.left_stick_x, -gamepad.left_stick_y));
         double rx = gamepad.right_stick_x;
-        if(rx > 0){
-            targetHeading = follower.pose().heading();
+        /*
+        if(rx > 0.1){
+            targetHeading = angleWrapRadian(follower.pose().heading());
         }
 
         double pidValue = headingPID(targetHeading, kP, kD);
 
         double rotationPower;
 
-        if(rx == 0){
+        if(rx > 0.1){
             rotationPower = pidValue;
         }
         else {
             rotationPower = rx;
         }
 
+         */
+        double rotationPower = rx;
+
         if(fieldCentric){
-            driveVector = m.rotMatrix(driveVector, follower.pose().heading());
+            driveVector = m.rotMatrix(driveVector, angleWrapRadian(follower.pose().heading()));
         }
 
 
@@ -147,7 +151,29 @@ public class Drivetrain {
 
     public double headingPID(double targetHeading, double kP, double kD){
         Controller controller = new PIDController(kP, 0, kD);
-        return controller.calculate(targetHeading, follower.pose().heading()) * 100;
+        return controller.calculate(targetHeading, angleWrapRadian(follower.pose().heading())) * 100;
+    }
+
+    public double getTargetHeading(){
+        return Math.toDegrees(targetHeading);
+    }
+
+    public double getHeading(){
+        return Math.toDegrees(angleWrapRadian(follower.pose().heading()));
+    }
+
+    private double angleWrapDegree(double angleDegree){
+        while (angleDegree > 180) angleDegree -= 360;
+        while (angleDegree < -180) angleDegree += 360;
+        return angleDegree;
+    }
+
+    private double angleWrapRadian(double angleRadian){
+        angleRadian = Math.toDegrees(angleRadian);
+
+        while (angleRadian > 180) angleRadian -= 360;
+        while (angleRadian < -180) angleRadian += 360;
+        return Math.toRadians(angleRadian);
     }
 
 }
