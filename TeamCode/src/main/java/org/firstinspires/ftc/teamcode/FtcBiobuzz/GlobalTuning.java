@@ -27,6 +27,22 @@ import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 
 import java.util.Objects;
 
+/**
+ * One tuner for the heading, drive and auto PIDs and the flywheel. During init,
+ * D-pad up / down picks the tuner; after start the same buttons change kP.
+ * In the DRIVE and AUTO tuners, hold A to run the PID (A also lowers kV).
+ * <pre>
+ *   dpad up / down        kP up / down   (in init: choose the tuner)
+ *   dpad right / left     kD up / down
+ *   y / a                 kV up / down
+ *   b / x                 kS up / down
+ *   right / left bumper   step size up / down
+ *   right / left trigger  flywheel velocity up / down
+ *   right stick           push up to run the flywheel (hold)
+ * </pre>
+ *
+ * Map: docs/controls/globaltuning.html
+ */
 @TeleOp
 public class GlobalTuning extends OpMode {
 

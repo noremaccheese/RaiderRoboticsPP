@@ -9,6 +9,19 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+/**
+ * Drive the robot while tuning the drivetrain's heading PID. kP, kD and the step
+ * size show on telemetry.
+ * <pre>
+ *   left stick            drive / strafe
+ *   right stick           turn
+ *   dpad up / down        kP up / down
+ *   dpad right / left     kD up / down
+ *   right / left bumper   step size up / down
+ * </pre>
+ *
+ * Map: docs/controls/drivetrainsubtuning.html
+ */
 @TeleOp
 public class DrivetrainSubTuning extends OpMode {
     Follower follower;

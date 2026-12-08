@@ -6,6 +6,16 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 
+/**
+ * Practice drive code: mecanum drive plus the intake.
+ * <pre>
+ *   left stick            drive / strafe
+ *   right stick           turn
+ *   right / left bumper   intake in / out (hold)
+ * </pre>
+ *
+ * Map: docs/controls/challengedrivecodepractice.html
+ */
 @TeleOp
 public class ChallengeDriveCodePractice extends OpMode {
     private DcMotor intake;

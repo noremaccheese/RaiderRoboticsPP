@@ -6,6 +6,21 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.FlywheelMechanism;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 
+/**
+ * Tunes the flywheel's velocity controller. Values and the step size show on
+ * telemetry.
+ * <pre>
+ *   dpad up / down        kP up / down
+ *   dpad right / left     kD up / down
+ *   y / a                 kV up / down
+ *   b / x                 scalar up / down
+ *   right / left bumper   step size up / down
+ *   right / left trigger  target velocity up / down
+ *   right stick           push up to run the flywheel (hold)
+ * </pre>
+ *
+ * Map: docs/controls/flywheeltuner.html
+ */
 @TeleOp
 public class FlywheelTuner extends OpMode {
 

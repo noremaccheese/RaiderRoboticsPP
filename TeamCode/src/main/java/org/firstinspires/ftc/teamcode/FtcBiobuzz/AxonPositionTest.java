@@ -5,6 +5,16 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServoImplEx;
 
+/**
+ * Spins the turret's Axon CR servo and watches its analog feedback, to find the
+ * voltage of one full turn (telemetry "correct voltage").
+ * <pre>
+ *   a                     spin the turret at half power   (keeps spinning after release)
+ *   b                     creep until the voltage drops, then stop and save it (hold)
+ * </pre>
+ *
+ * Map: docs/controls/axonpositiontest.html
+ */
 @TeleOp
 public class AxonPositionTest extends OpMode {
 

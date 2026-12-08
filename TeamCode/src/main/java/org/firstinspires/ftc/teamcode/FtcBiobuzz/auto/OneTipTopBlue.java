@@ -16,6 +16,14 @@ import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.ShootingSystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+/**
+ * Autonomous, blue alliance by default. Flip the alliance during init.
+ * <pre>
+ *   options               switch alliance   (init only; telemetry "red alliance?")
+ * </pre>
+ *
+ * Map: docs/controls/onetiptopblue.html
+ */
 @Autonomous
 public class OneTipTopBlue extends OpMode {
     boolean redAlliance = false;

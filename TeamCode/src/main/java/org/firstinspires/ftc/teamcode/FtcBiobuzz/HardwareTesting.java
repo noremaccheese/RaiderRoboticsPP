@@ -13,6 +13,18 @@ import com.qualcomm.robotcore.hardware.TouchSensor;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Steps through every motor, servo and CR servo in the robot config and drives
+ * the selected one. Touch sensors and both gamepads show on telemetry.
+ * <pre>
+ *   left / right bumper   previous / next device
+ *   dpad left / right     power down / up   (by 0.1)
+ *   left stick            set the power directly   (left / right)
+ *   a                     list every device name (hold)
+ * </pre>
+ *
+ * Map: docs/controls/hardwaretesting.html
+ */
 @TeleOp
 public class HardwareTesting extends OpMode {
     private Map.Entry<String, DcMotor>[] motors    = new Map.Entry[0];

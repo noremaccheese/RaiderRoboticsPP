@@ -14,6 +14,21 @@ import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.Drivetrai
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.ShootingSystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+/**
+ * Competition TeleOp. One driver on gamepad 1.
+ * <pre>
+ *   left stick            drive / strafe
+ *   right stick           turn
+ *   a / b                 shoot (hold)
+ *   right / left trigger  flywheel speed up / down   (by 50)
+ *   dpad up / down        step size up / down   (telemetry only for now)
+ *   right bumper          intake in (hold)
+ *   left bumper           intake out at half speed (hold)
+ *   x                     run the transfer backwards (hold)
+ * </pre>
+ *
+ * Map: docs/controls/reloadedteleop.html
+ */
 @TeleOp
 public class ReloadedTeleop extends OpMode {
     Drivetrain drivetrain = new Drivetrain(false);

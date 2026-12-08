@@ -141,9 +141,10 @@ def merge(into, more):
 
 
 def helper_reads(code, pad_var, classes):
-    """Reads made by helpers this code hands the gamepad to, as in aim.update(gamepad2)."""
+    """Reads made by helpers this code hands the gamepad to, as in aim.update(gamepad2)
+    or shooter.update(gamepad1, x, y)."""
     out = {}
-    for m in re.finditer(r"\b(\w+)\s*\.\s*\w+\s*\(\s*" + pad_var + r"\s*\)", code):
+    for m in re.finditer(r"\b(\w+)\s*\.\s*\w+\s*\((?:[^()]*,)?\s*" + pad_var + r"\s*[,)]", code):
         var = m.group(1)
         decl = re.search(r"\b([A-Z]\w*)\s+" + re.escape(var) + r"\s*[;=]", code)
         if not decl or decl.group(1) not in classes:
