@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HardwareTesting controls</title><style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--body:#e9e7e0;--off:#d4d1c8;
+--tap:#2563c9;--tap-bg:#dbe6fa;--hold:#1d8a4e;--hold-bg:#d6f0e0;--analog:#7a3fc4;--analog-bg:#e9ddfa;
+--warn:#b45309;--warn-bg:#fdf0d8;--err:#b42318;--err-bg:#fde3e0}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--ink:#ecebe6;--mute:#9a9992;--line:#34363b;
+--body:#2a2c31;--off:#3b3e44;--tap:#7aa7ff;--tap-bg:#20304f;--hold:#5fd08f;--hold-bg:#183526;--analog:#b98cff;
+--analog-bg:#2f2346;--warn:#f0b35a;--warn-bg:#3a2c14;--err:#ff8a7a;--err-bg:#3d1d1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+a{color:var(--tap)}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+header.top h1{font-size:28px;margin:0;letter-spacing:-.01em}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:10px}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--body);color:var(--mute)}
+.about{color:var(--mute);max-width:78ch;margin:8px 0 0}
+.about p{margin:0 0 6px}
+details.about summary{cursor:pointer;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute);margin:18px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;border:2px solid}
+.sw.tap{background:var(--tap-bg);border-color:var(--tap)}.sw.hold{background:var(--hold-bg);border-color:var(--hold)}
+.sw.analog{background:var(--analog-bg);border-color:var(--analog)}.sw.warn{background:var(--warn-bg);border-color:var(--warn);border-style:dashed}
+.problems{margin:18px 0 0;padding:12px 16px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px}
+.problems b{display:block;margin-bottom:4px}
+.problems ul{margin:0;padding-left:18px}
+section.gp{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:22px;padding:18px 20px 22px}
+section.gp h2{margin:0 0 4px;font-size:19px}
+section.gp h2 small{font-weight:500;color:var(--mute);font-size:14px;margin-left:8px}
+.map{position:relative;display:grid;grid-template-columns:minmax(260px,1fr) minmax(340px,500px) minmax(260px,1fr);gap:0 28px;align-items:center;margin-top:6px}
+.map svg.leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.leaders path{fill:none;stroke:var(--line);stroke-width:1.5}
+.leaders circle{fill:var(--mute)}
+.leaders .hot path{stroke:var(--ink);stroke-width:2.5}.leaders .hot circle{fill:var(--ink)}
+ul.co{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+ul.co.L{text-align:right}
+ul.co li{position:relative;padding:5px 10px;border-radius:8px;border:1px solid transparent;cursor:default;transition:background .12s}
+ul.co li.hot{background:var(--body)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;white-space:nowrap;vertical-align:1px}
+.k-tap .chip,li.k-tap .chip{background:var(--tap-bg);color:var(--tap)}
+li.k-hold .chip{background:var(--hold-bg);color:var(--hold)}
+li.k-analog .chip{background:var(--analog-bg);color:var(--analog)}
+.kind{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 5px}
+.lbl{font-weight:600}
+.note{display:block;font-size:13px;color:var(--mute)}
+li.src-code{border-style:dashed;border-color:var(--warn);background:var(--warn-bg)}
+li.src-doc{border-style:dashed;border-color:var(--err);background:var(--err-bg)}
+li.src-doc .lbl{text-decoration:line-through}
+.flag{display:block;font-size:12px;font-weight:600;margin-top:2px}
+li.src-code .flag{color:var(--warn)}li.src-doc .flag{color:var(--err)}
+svg.pad{width:100%;height:auto;display:block}
+svg.pad .body{fill:var(--body);stroke:var(--off);stroke-width:2}
+svg.pad .btn{stroke-width:2.5;transition:stroke-width .12s}
+svg.pad .btn.off{fill:var(--body);stroke:var(--off);stroke-width:1.5;opacity:.55}
+svg.pad .btn.on{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
+svg.pad .k-tap{fill:var(--tap-bg);stroke:var(--tap)}
+svg.pad .k-hold{fill:var(--hold-bg);stroke:var(--hold)}
+svg.pad .k-analog{fill:var(--analog-bg);stroke:var(--analog)}
+svg.pad .src-code{stroke:var(--warn);fill:var(--warn-bg);stroke-dasharray:5 3}
+svg.pad .src-doc{stroke:var(--err);fill:var(--err-bg);stroke-dasharray:5 3}
+svg.pad .btn.hot{stroke-width:5}
+svg.pad .glyph{font-size:13px;font-weight:700;text-anchor:middle;fill:var(--mute);pointer-events:none}
+svg.pad .glyph.sm{font-size:10px}
+svg.pad .off + .glyph{opacity:.45}
+footer{margin-top:30px;font-size:12px;color:var(--mute)}
+code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (max-width:860px){.map{grid-template-columns:1fr;gap:12px}.map svg.leaders{display:none}
+ul.co.L{text-align:left}.map .padwrap{order:-1;max-width:420px;margin:0 auto}}
+@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--body:#eee;--off:#bbb}
+main{padding:0;max-width:none}section.gp{break-inside:avoid;border:none;padding:0;margin-top:14px}
+.problems,details.about,footer{display:none}}
+/* index */
+.grp h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:28px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card:hover{border-color:var(--ink)}
+.card b{display:block;font-size:16px}
+.card span{font-size:13px;color:var(--mute)}
+.card .w{color:var(--warn);font-weight:600}
+</style></head>
+<body><main>
+<div class="crumb"><a href="index.html">All OpModes</a></div>
+<header class="top"><h1>HardwareTesting</h1><span class="pill">TeleOp &middot; TeleOp</span>
+<span class="pill">gamepad 1</span></header>
+
+<div class="legend"><span><i class="sw tap"></i>Tap (once per press)</span><span><i class="sw hold"></i>Hold (acts while down)</span>
+<span><i class="sw analog"></i>Analog (how far you push)</span><span><i class="sw warn"></i>Docs and code disagree</span></div>
+<div class="problems"><b>The javadoc and the code disagree</b><ul><li>gamepad 1 Left bumper (L1): read by the code, missing from the javadoc table</li><li>gamepad 1 Right bumper (R1): read by the code, missing from the javadoc table</li><li>gamepad 1 D-pad left: read by the code, missing from the javadoc table</li><li>gamepad 1 D-pad right: read by the code, missing from the javadoc table</li><li>gamepad 1 Left stick: read by the code, missing from the javadoc table</li><li>gamepad 1 A / cross: read by the code, missing from the javadoc table</li></ul></div>
+<section class="gp"><h2>Gamepad 1 <small>one driver</small> <small>6 controls</small></h2><div class="map"><ul class="co L"><li class="k-tap src-code" data-btn="p1-left_bumper" title="Left bumper (L1)"><span class="chip">LB</span><span class="kind">Tap</span></li><li class="k-tap src-code" data-btn="p1-dpad_left" title="D-pad left"><span class="chip">D-pad ←</span><span class="kind">Tap</span></li><li class="k-tap src-code" data-btn="p1-dpad_right" title="D-pad right"><span class="chip">D-pad →</span><span class="kind">Tap</span></li><li class="k-analog src-code" data-btn="p1-left_stick" title="Left stick"><span class="chip">Left stick</span><span class="kind">Analog</span></li></ul><div class="padwrap"><svg class="pad" viewBox="0 0 520 336" role="img" aria-label="Gamepad 1 layout"><path class="body" d="M 130 66 L 390 66 C 452 66 486 92 498 146 C 514 214 516 268 498 304 C 484 330 448 332 430 308 L 396 264 C 386 252 374 248 358 248 L 162 248 C 146 248 134 252 124 264 L 90 308 C 72 332 36 330 22 304 C 4 268 6 214 22 146 C 34 92 68 66 130 66 Z"/><rect class="btn off" x="70" y="8" width="84" height="28" rx="9"/><text class="glyph" x="112" y="27">L2</text><rect class="btn on k-tap src-code" data-btn="p1-left_bumper" x="70" y="41" width="84" height="18" rx="8"/><text class="glyph sm" x="112" y="54">L1</text><rect class="btn off" x="366" y="8" width="84" height="28" rx="9"/><text class="glyph" x="408" y="27">R2</text><rect class="btn on k-tap src-code" data-btn="p1-right_bumper" x="366" y="41" width="84" height="18" rx="8"/><text class="glyph sm" x="408" y="54">R1</text><rect class="btn off" x="196" y="76" width="128" height="62" rx="10"/><rect class="btn off" x="158" y="82" width="16" height="22" rx="6"/><rect class="btn off" x="346" y="82" width="16" height="22" rx="6"/><circle class="btn off" cx="260" cy="196" r="11"/><rect class="btn off" x="99" y="99" width="26" height="26" rx="5"/><text class="glyph sm" x="112" y="117">▲</text><rect class="btn off" x="99" y="155" width="26" height="26" rx="5"/><text class="glyph sm" x="112" y="173">▼</text><rect class="btn on k-tap src-code" data-btn="p1-dpad_left" x="71" y="127" width="26" height="26" rx="5"/><text class="glyph sm" x="84" y="145">◀</text><rect class="btn on k-tap src-code" data-btn="p1-dpad_right" x="127" y="127" width="26" height="26" rx="5"/><text class="glyph sm" x="140" y="145">▶</text><circle class="btn off" cx="408" cy="110" r="15"/><text class="glyph" x="408" y="115">△</text><circle class="btn off" cx="378" cy="140" r="15"/><text class="glyph" x="378" y="145">□</text><circle class="btn off" cx="438" cy="140" r="15"/><text class="glyph" x="438" y="145">○</text><circle class="btn on k-hold src-code" data-btn="p1-a" cx="408" cy="170" r="15"/><text class="glyph" x="408" y="175">✕</text><circle class="btn on k-analog src-code" data-btn="p1-left_stick" cx="186" cy="214" r="30"/><circle class="btn off cap" cx="186" cy="214" r="17"/><text class="glyph" x="186" y="218">L3</text><circle class="btn off" cx="334" cy="214" r="30"/><circle class="btn off cap" cx="334" cy="214" r="17"/><text class="glyph" x="334" y="218">R3</text></svg></div><ul class="co R"><li class="k-tap src-code" data-btn="p1-right_bumper" title="Right bumper (R1)"><span class="chip">RB</span><span class="kind">Tap</span></li><li class="k-hold src-code" data-btn="p1-a" title="A / cross"><span class="chip">✕ A</span><span class="kind">Hold</span></li></ul><svg class="leaders" aria-hidden="true"></svg></div></section>
+<footer>Generated by <code>tools/generate_controls_docs.py</code> from <code>TeamCode/src/main/java/org/firstinspires/ftc/teamcode/FtcBiobuzz/HardwareTesting.java</code>.
+Edit the javadoc table there, not this file.</footer>
+</main><script>
+(function(){
+  function draw(){
+    document.querySelectorAll('.map').forEach(function(map){
+      var svg = map.querySelector('svg.leaders');
+      svg.innerHTML = '';
+      if (getComputedStyle(svg).display === 'none') return;
+      var box = map.getBoundingClientRect();
+      map.querySelectorAll('ul.co li').forEach(function(li){
+        var target = map.querySelector('svg.pad [data-btn="' + li.dataset.btn + '"]');
+        if (!target) return;
+        var a = li.getBoundingClientRect(), b = target.getBoundingClientRect();
+        var left = li.parentNode.classList.contains('L');
+        var pad = map.querySelector('.padwrap').getBoundingClientRect();
+        var x1 = (left ? a.right : a.left) - box.left, y1 = a.top + a.height / 2 - box.top;
+        var x2 = b.left + b.width / 2 - box.left, y2 = b.top + b.height / 2 - box.top;
+        // Run flat to the controller's edge, then bend to the button.
+        var xm = (left ? pad.left + 8 : pad.right - 8) - box.left;
+        // Stop at the button's edge so the glyph stays readable.
+        var hw = b.width / 2 + 2, hh = b.height / 2 + 2, dx = xm - x2, dy = y1 - y2;
+        var t = Math.min(dx ? hw / Math.abs(dx) : 1e9, dy ? hh / Math.abs(dy) : 1e9, 1);
+        x2 += dx * t; y2 += dy * t;
+        var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.dataset.btn = li.dataset.btn;
+        g.innerHTML = '<path d="M'+x1+' '+y1+' H'+xm+' L'+x2+' '+y2+'"/><circle cx="'+x2+'" cy="'+y2+'" r="3"/>';
+        svg.appendChild(g);
+      });
+    });
+  }
+  function hot(btn, on){
+    document.querySelectorAll('[data-btn="' + btn + '"]').forEach(function(el){ el.classList.toggle('hot', on); });
+  }
+  document.addEventListener('mouseover', function(e){
+    var el = e.target.closest('[data-btn]'); if (el) hot(el.dataset.btn, true);
+  });
+  document.addEventListener('mouseout', function(e){
+    var el = e.target.closest('[data-btn]'); if (el) hot(el.dataset.btn, false);
+  });
+  window.addEventListener('resize', draw);
+  window.addEventListener('load', draw);
+})();
+</script></body></html>

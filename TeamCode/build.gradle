@@ -27,3 +27,88 @@ android {
 dependencies {
     implementation project(':FtcRobotController')
 }
+
+// ---------------------------------------------------------------------------
+// Driver controller maps (tools/generate_controls_docs.py -> docs/controls/*.html)
+//
+// Rebuilt on every build from each OpMode's javadoc controls table and its gamepad
+// reads. Never fails the build: a broken doc must not stop a deploy in the pit.
+// Python is optional: with no python3 on PATH it warns and skips.
+// Skip with -PskipControlsDocs.
+// ---------------------------------------------------------------------------
+def findPython = {
+    ['python3', 'python'].find { candidate ->
+        try {
+            def probe = new ProcessBuilder(candidate, '--version')
+                .redirectErrorStream(true).start()
+            probe.inputStream.text
+            probe.waitFor() == 0
+        } catch (IOException ignored) {
+            false
+        }
+    }
+}
+
+def controlsScript = rootProject.file('tools/generate_controls_docs.py')
+def controlsRoot = rootProject.projectDir
+def skipControls = project.hasProperty('skipControlsDocs')
+
+tasks.register('generateControlsDocs') {
+    group = 'documentation'
+    description = 'Writes docs/controls/*.html, one controller map per OpMode.'
+    outputs.upToDateWhen { false }
+    onlyIf { !skipControls }
+    doLast {
+        def python = findPython()
+        if (python == null) {
+            logger.warn("WARNING: skipping the controller docs -- no python3 (or python) on PATH.")
+            return
+        }
+        def proc = new ProcessBuilder(python, controlsScript.absolutePath)
+            .directory(controlsRoot)
+            .redirectErrorStream(true)
+            .start()
+        def output = proc.inputStream.text
+        def exitCode = proc.waitFor()
+        if (output?.trim()) {
+            logger.lifecycle(output.trim())
+        }
+        if (exitCode != 0) {
+            logger.warn("WARNING: controller docs were not regenerated (exit ${exitCode}). The build carries on.")
+        }
+    }
+}
+
+tasks.named('preBuild') { dependsOn 'generateControlsDocs' }
+
+// Opens docs/controls/index.html in the default browser, after updating it.
+//  * Android Studio: pick "Controller maps" in the run dropdown and press run.
+//  * It also runs by itself after every build (assemble*), so deploying TeamCode
+//    pops the maps open. Only the app goes to the robot, never the HTML.
+//  * Never opens on CI, never fails a build. Turn off with -PskipOpenControls.
+def controlsIndex = rootProject.file('docs/controls/index.html')
+def skipOpenControls = project.hasProperty('skipOpenControls') || System.getenv('CI') != null
+
+tasks.register('openControls') {
+    group = 'documentation'
+    description = 'Updates and opens the controller maps (docs/controls/index.html) in a browser.'
+    dependsOn 'generateControlsDocs'
+    onlyIf { !skipOpenControls }
+    doLast {
+        if (!controlsIndex.exists()) {
+            logger.warn("WARNING: no ${controlsIndex} to open.")
+            return
+        }
+        def os = System.getProperty('os.name').toLowerCase()
+        def cmd = os.contains('mac') ? ['open', controlsIndex.absolutePath]
+                : os.contains('win') ? ['cmd', '/c', 'start', '', controlsIndex.absolutePath]
+                : ['xdg-open', controlsIndex.absolutePath]
+        try {
+            new ProcessBuilder(cmd).inheritIO().start().waitFor()
+        } catch (Exception e) {
+            logger.warn("WARNING: could not open the controller maps: ${e.message}")
+        }
+    }
+}
+
+tasks.matching { it.name.startsWith('assemble') }.configureEach { finalizedBy 'openControls' }

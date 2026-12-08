@@ -41,7 +41,9 @@ captures/
 
 # IntelliJ
 *.iml
-.idea/
+.idea/*
+# Shared run configs, e.g. "Controller maps" (opens docs/controls/index.html).
+!.idea/runConfigurations/
 
 # For Mac users
 .DS_Store
@@ -79,3 +81,5 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+# Python
+__pycache__/

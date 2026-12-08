@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driver controls</title><style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--body:#e9e7e0;--off:#d4d1c8;
+--tap:#2563c9;--tap-bg:#dbe6fa;--hold:#1d8a4e;--hold-bg:#d6f0e0;--analog:#7a3fc4;--analog-bg:#e9ddfa;
+--warn:#b45309;--warn-bg:#fdf0d8;--err:#b42318;--err-bg:#fde3e0}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--ink:#ecebe6;--mute:#9a9992;--line:#34363b;
+--body:#2a2c31;--off:#3b3e44;--tap:#7aa7ff;--tap-bg:#20304f;--hold:#5fd08f;--hold-bg:#183526;--analog:#b98cff;
+--analog-bg:#2f2346;--warn:#f0b35a;--warn-bg:#3a2c14;--err:#ff8a7a;--err-bg:#3d1d1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+a{color:var(--tap)}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+header.top h1{font-size:28px;margin:0;letter-spacing:-.01em}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:10px}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--body);color:var(--mute)}
+.about{color:var(--mute);max-width:78ch;margin:8px 0 0}
+.about p{margin:0 0 6px}
+details.about summary{cursor:pointer;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute);margin:18px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;border:2px solid}
+.sw.tap{background:var(--tap-bg);border-color:var(--tap)}.sw.hold{background:var(--hold-bg);border-color:var(--hold)}
+.sw.analog{background:var(--analog-bg);border-color:var(--analog)}.sw.warn{background:var(--warn-bg);border-color:var(--warn);border-style:dashed}
+.problems{margin:18px 0 0;padding:12px 16px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px}
+.problems b{display:block;margin-bottom:4px}
+.problems ul{margin:0;padding-left:18px}
+section.gp{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:22px;padding:18px 20px 22px}
+section.gp h2{margin:0 0 4px;font-size:19px}
+section.gp h2 small{font-weight:500;color:var(--mute);font-size:14px;margin-left:8px}
+.map{position:relative;display:grid;grid-template-columns:minmax(260px,1fr) minmax(340px,500px) minmax(260px,1fr);gap:0 28px;align-items:center;margin-top:6px}
+.map svg.leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.leaders path{fill:none;stroke:var(--line);stroke-width:1.5}
+.leaders circle{fill:var(--mute)}
+.leaders .hot path{stroke:var(--ink);stroke-width:2.5}.leaders .hot circle{fill:var(--ink)}
+ul.co{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+ul.co.L{text-align:right}
+ul.co li{position:relative;padding:5px 10px;border-radius:8px;border:1px solid transparent;cursor:default;transition:background .12s}
+ul.co li.hot{background:var(--body)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;white-space:nowrap;vertical-align:1px}
+.k-tap .chip,li.k-tap .chip{background:var(--tap-bg);color:var(--tap)}
+li.k-hold .chip{background:var(--hold-bg);color:var(--hold)}
+li.k-analog .chip{background:var(--analog-bg);color:var(--analog)}
+.kind{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 5px}
+.lbl{font-weight:600}
+.note{display:block;font-size:13px;color:var(--mute)}
+li.src-code{border-style:dashed;border-color:var(--warn);background:var(--warn-bg)}
+li.src-doc{border-style:dashed;border-color:var(--err);background:var(--err-bg)}
+li.src-doc .lbl{text-decoration:line-through}
+.flag{display:block;font-size:12px;font-weight:600;margin-top:2px}
+li.src-code .flag{color:var(--warn)}li.src-doc .flag{color:var(--err)}
+svg.pad{width:100%;height:auto;display:block}
+svg.pad .body{fill:var(--body);stroke:var(--off);stroke-width:2}
+svg.pad .btn{stroke-width:2.5;transition:stroke-width .12s}
+svg.pad .btn.off{fill:var(--body);stroke:var(--off);stroke-width:1.5;opacity:.55}
+svg.pad .btn.on{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
+svg.pad .k-tap{fill:var(--tap-bg);stroke:var(--tap)}
+svg.pad .k-hold{fill:var(--hold-bg);stroke:var(--hold)}
+svg.pad .k-analog{fill:var(--analog-bg);stroke:var(--analog)}
+svg.pad .src-code{stroke:var(--warn);fill:var(--warn-bg);stroke-dasharray:5 3}
+svg.pad .src-doc{stroke:var(--err);fill:var(--err-bg);stroke-dasharray:5 3}
+svg.pad .btn.hot{stroke-width:5}
+svg.pad .glyph{font-size:13px;font-weight:700;text-anchor:middle;fill:var(--mute);pointer-events:none}
+svg.pad .glyph.sm{font-size:10px}
+svg.pad .off + .glyph{opacity:.45}
+footer{margin-top:30px;font-size:12px;color:var(--mute)}
+code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (max-width:860px){.map{grid-template-columns:1fr;gap:12px}.map svg.leaders{display:none}
+ul.co.L{text-align:left}.map .padwrap{order:-1;max-width:420px;margin:0 auto}}
+@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;--body:#eee;--off:#bbb}
+main{padding:0;max-width:none}section.gp{break-inside:avoid;border:none;padding:0;margin-top:14px}
+.problems,details.about,footer{display:none}}
+/* index */
+.grp h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:28px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card:hover{border-color:var(--ink)}
+.card b{display:block;font-size:16px}
+.card span{font-size:13px;color:var(--mute)}
+.card .w{color:var(--warn);font-weight:600}
+</style></head>
+<body><main><header class="top"><h1>Driver controls</h1></header>
+<p class="about">One page per OpMode that reads a gamepad. Pages are generated from each OpMode's javadoc table and checked against its code.</p>
+<div class="grp"><h2>Autonomous</h2><div class="cards"><a class="card" href="onetiptopblue.html"><b>OneTipTopBlue</b><span>gamepad 1 &middot; 1 controls &middot; <span class="w">1 to check</span></span></a><a class="card" href="onetiptopred.html"><b>OneTipTopRed</b><span>gamepad 1 &middot; 1 controls &middot; <span class="w">1 to check</span></span></a></div></div><div class="grp"><h2>TeleOp</h2><div class="cards"><a class="card" href="axonpositiontest.html"><b>AxonPositionTest</b><span>gamepad 1 &middot; 2 controls &middot; <span class="w">2 to check</span></span></a><a class="card" href="challengedrivecodepractice.html"><b>ChallengeDriveCodePractice</b><span>gamepad 1 &middot; 4 controls &middot; <span class="w">4 to check</span></span></a><a class="card" href="drivetrainsubtuning.html"><b>DrivetrainSubTuning</b><span>gamepad 1 &middot; 8 controls &middot; <span class="w">8 to check</span></span></a><a class="card" href="flywheeltuner.html"><b>FlywheelTuner</b><span>gamepad 1 &middot; 13 controls &middot; <span class="w">13 to check</span></span></a><a class="card" href="globaltuning.html"><b>GlobalTuning</b><span>gamepad 1 &middot; 13 controls &middot; <span class="w">13 to check</span></span></a><a class="card" href="hardwaretesting.html"><b>HardwareTesting</b><span>gamepad 1 &middot; 6 controls &middot; <span class="w">6 to check</span></span></a><a class="card" href="reloadedteleop.html"><b>ReloadedTeleop</b><span>gamepad 1 &middot; 9 controls &middot; <span class="w">9 to check</span></span></a></div></div>
+<footer>Generated by <code>tools/generate_controls_docs.py</code>.</footer>
+</main></body></html>
