@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DrivetrainSubTuning controls</title><style>
+<title>DrivetrainSubTuning controls · Raider Robotics</title><style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--body:#e9e7e0;--off:#d4d1c8;
 --tap:#2563c9;--tap-bg:#dbe6fa;--hold:#1d8a4e;--hold-bg:#d6f0e0;--analog:#7a3fc4;--analog-bg:#e9ddfa;
 --warn:#b45309;--warn-bg:#fdf0d8;--err:#b42318;--err-bg:#fde3e0}
@@ -79,8 +79,22 @@ main{padding:0;max-width:none}section.gp{break-inside:avoid;border:none;padding:
 .card b{display:block;font-size:16px}
 .card span{font-size:13px;color:var(--mute)}
 .card .w{color:var(--warn);font-weight:600}
+
+:root{--brand:#b3202a;--brand-2:#7d1219;--bg:#f8f0ee;--body:#eadbd8;--off:#d2bcb8;--line:#e2cfcb}
+@media (prefers-color-scheme:dark){:root{--brand:#e5484d;--brand-2:#8f1d24;--bg:#1a1314;--card:#241a1b;
+--body:#35272a;--off:#4d383b;--line:#3f2e31}}
+a{color:var(--brand)}
+.brand{background:linear-gradient(90deg,var(--brand-2),var(--brand));color:#fff;font-weight:700;
+letter-spacing:.08em;text-transform:uppercase;font-size:12px;padding:8px 24px}
+.brand span{opacity:.75;font-weight:500;margin-left:10px;letter-spacing:.04em;text-transform:none}
+header.top h1{color:var(--brand)}
+.pill{background:var(--brand);color:#fff}
+section.gp{border-top:4px solid var(--brand)}
+.card{border-left:4px solid var(--brand)}
+.card:hover{border-color:var(--brand)}
+@media print{.brand{background:none;color:#000;padding:0 0 8px}}
 </style></head>
-<body><main>
+<body><div class="brand">Raider Robotics<span>RaiderRoboticsPP controller maps</span></div><main>
 <div class="crumb"><a href="index.html">All OpModes</a></div>
 <header class="top"><h1>DrivetrainSubTuning</h1><span class="pill">TeleOp &middot; TeleOp</span>
 <span class="pill">gamepad 1</span></header>
