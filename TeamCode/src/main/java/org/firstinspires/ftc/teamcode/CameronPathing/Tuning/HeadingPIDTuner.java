@@ -1,16 +1,16 @@
 package org.firstinspires.ftc.teamcode.CameronPathing.Tuning;
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_RIGHT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_RIGHT;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.HeadingPID;
-import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 
 //@TeleOp
 public class HeadingPIDTuner extends OpMode {

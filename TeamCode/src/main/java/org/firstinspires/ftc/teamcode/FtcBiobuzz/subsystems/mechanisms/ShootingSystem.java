@@ -1,12 +1,8 @@
-package org.firstinspires.ftc.teamcode.Scrimmage.mechanisms;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms;
 
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.InterpLUT;
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
 
 
 public class ShootingSystem {

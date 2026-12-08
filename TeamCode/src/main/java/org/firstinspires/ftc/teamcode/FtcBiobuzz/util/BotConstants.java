@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Scrimmage;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.util;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.CRServo;

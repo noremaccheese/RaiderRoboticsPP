@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop.testing;
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL1;
-
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -9,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 
-import org.firstinspires.ftc.teamcode.Scrimmage.mechanisms.ShootingSystem;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.ShootingSystem;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Disabled

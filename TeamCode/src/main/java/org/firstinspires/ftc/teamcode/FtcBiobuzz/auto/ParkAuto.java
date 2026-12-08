@@ -1,15 +1,13 @@
-package org.firstinspires.ftc.teamcode.Scrimmage.auto;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.auto;
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_RIGHT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_RIGHT;
 
-import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 

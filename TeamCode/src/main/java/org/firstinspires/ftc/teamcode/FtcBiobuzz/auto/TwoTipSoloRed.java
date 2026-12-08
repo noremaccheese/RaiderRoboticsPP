@@ -1,11 +1,10 @@
-package org.firstinspires.ftc.teamcode.Scrimmage.auto;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.auto;
 
 
 
 
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL1;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.INTAKE;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.INTAKE;
 
 
 import com.pedropathing.api.Paths;
@@ -18,8 +17,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.Scrimmage.mechanisms.ShootingSystem;
-import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.ShootingSystem;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous

@@ -1,24 +1,24 @@
 package org.firstinspires.ftc.teamcode.CameronPathing;
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_RIGHT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.END_PATH_TOLERANCE;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FORWARD_KD;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FORWARD_KP;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_RIGHT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.HEADING_KD;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.HEADING_KP;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.HEADING_TOLERANCE;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.STRAFE_KD;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.STRAFE_KP;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.END_PATH_TOLERANCE;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FORWARD_KD;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FORWARD_KP;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.HEADING_KD;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.HEADING_KP;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.HEADING_TOLERANCE;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.STRAFE_KD;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.STRAFE_KP;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.ForwardPID;
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.HeadingPID;
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.StrafePID;
-import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions;
 
 public class FollowerC extends HelperFunctions {

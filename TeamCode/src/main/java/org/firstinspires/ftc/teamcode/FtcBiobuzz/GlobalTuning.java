@@ -1,18 +1,16 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz;
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_RIGHT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.DRIVE_FORWARD_KD;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.DRIVE_FORWARD_KP;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL_CPR;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_RIGHT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.HEADING_KD;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.HEADING_KP;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.STRAFE_KD;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.STRAFE_KP;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.tunerTypes;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.convertToRPM;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.DRIVE_FORWARD_KD;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.DRIVE_FORWARD_KP;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.HEADING_KD;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.HEADING_KP;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.STRAFE_KD;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.STRAFE_KP;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.tunerTypes;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.curDistanceX;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.curDistanceY;
 
@@ -24,8 +22,8 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.ForwardPID;
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.HeadingPID;
 import org.firstinspires.ftc.teamcode.CameronPathing.PIDs.StrafePID;
-import org.firstinspires.ftc.teamcode.Scrimmage.mechanisms.FlywheelMechanism;
-import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.FlywheelMechanism;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 
 import java.util.Objects;
 

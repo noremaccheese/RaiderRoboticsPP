@@ -1,21 +1,20 @@
-package org.firstinspires.ftc.teamcode.Scrimmage.mechanisms;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms;
 
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL1;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL2;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL_CPR;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.MAX_FLYWHEEL_RPM;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL1;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL2;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL_CPR;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.MAX_FLYWHEEL_RPM;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.convertRPMToPower;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.convertToCPR;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.HelperFunctions.convertToRPM;
 
 import com.pedropathing.controllers.Controller;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 
 public class FlywheelMechanism {
     BotConstants constants = new BotConstants();

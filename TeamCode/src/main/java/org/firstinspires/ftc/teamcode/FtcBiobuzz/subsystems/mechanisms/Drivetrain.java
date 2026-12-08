@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.Scrimmage.mechanisms;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms;
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.B_RIGHT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_LEFT;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.F_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_LEFT;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.F_RIGHT;
 
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.controllers.PIDController;
@@ -11,7 +11,7 @@ import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.MathUtil;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.Vector2d;
 

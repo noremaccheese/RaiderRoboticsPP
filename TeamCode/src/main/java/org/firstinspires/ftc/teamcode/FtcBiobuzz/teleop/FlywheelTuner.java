@@ -1,11 +1,10 @@
-package org.firstinspires.ftc.teamcode.Scrimmage;
-
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.FLYWHEEL1;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Scrimmage.mechanisms.FlywheelMechanism;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.FlywheelMechanism;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
 
 @TeleOp
 public class FlywheelTuner extends OpMode {

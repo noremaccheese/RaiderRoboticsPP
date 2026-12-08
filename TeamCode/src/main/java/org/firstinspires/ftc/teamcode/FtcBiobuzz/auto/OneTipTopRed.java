@@ -1,7 +1,7 @@
-package org.firstinspires.ftc.teamcode.Scrimmage.auto;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.INTAKE;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.TRANSFER_MOTOR;
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.TRANSFER_SERVO;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.auto;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.INTAKE;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.TRANSFER_MOTOR;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.TRANSFER_SERVO;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
@@ -12,13 +12,13 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.Scrimmage.BotConstants;
-import org.firstinspires.ftc.teamcode.Scrimmage.mechanisms.ShootingSystem;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.ShootingSystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
-public class OneTipTopBlue extends OpMode {
-    boolean redAlliance = false;
+public class OneTipTopRed extends OpMode {
+    boolean redAlliance = true;
     boolean hasPressed = false;
     ShootingSystem shootingSystem = new ShootingSystem();
     BotConstants botConstants = new BotConstants();

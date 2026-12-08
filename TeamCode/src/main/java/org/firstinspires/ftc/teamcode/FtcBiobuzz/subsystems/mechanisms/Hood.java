@@ -1,6 +1,6 @@
-package org.firstinspires.ftc.teamcode.Scrimmage.mechanisms;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms;
 
-import static org.firstinspires.ftc.teamcode.Scrimmage.BotConstants.HOOD_POLLEN;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.HOOD_POLLEN;
 
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.InterpLUT;
 
