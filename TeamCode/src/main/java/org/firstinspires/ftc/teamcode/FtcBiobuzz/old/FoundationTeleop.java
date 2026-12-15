@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.old;
 
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.INTAKE;
 
@@ -86,15 +86,13 @@ public class FoundationTeleop extends OpMode {
             intakePower = 1;
         }
         else {
-            intakePower = shooter.intakePower();
         }
 
 
 
 
 
-        double transferPower = gamepad1.x ? -1: shooter.transferPower();
-        double servoPower = shooter.getServoPower();
+
 
 
         INTAKE.setPower(intakePower);
@@ -105,7 +103,6 @@ public class FoundationTeleop extends OpMode {
         telemetry.addData("kv", kV);
         telemetry.addData("step size", stepSizes[stepIndex]);
         telemetry.addData("transfer power", transferPower);
-        telemetry.addData("Servo power", servoPower);
         telemetry.addData("Target flywheel velocity", shooter.getTargetFlywheelVelocity());
         telemetry.addData("Target velocty", shooter.getTargetVelocity());
         telemetry.addData("Flywheel rpm", shooter.flywheelVelocity());

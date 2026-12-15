@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop.testing;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.old.testing;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.ShootingSystem;
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Disabled
 public class TestFlywheelOdo extends OpMode {

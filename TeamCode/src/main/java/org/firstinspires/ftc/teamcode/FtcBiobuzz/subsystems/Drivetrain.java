@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems;
 
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_LEFT;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.B_RIGHT;
@@ -140,7 +140,7 @@ public class Drivetrain {
         double rotationPower = rx;
 
         if(fieldCentric){
-            driveVector = m.rotMatrix(driveVector, angleWrapRadian(follower.pose().heading()));
+            driveVector = m.rotMatrix(driveVector, angleWrapRadian(-follower.pose().heading()));
         }
 
 
@@ -151,7 +151,7 @@ public class Drivetrain {
 
     public double headingPID(double targetHeading, double kP, double kD){
         Controller controller = new PIDController(kP, 0, kD);
-        return controller.calculate(targetHeading, angleWrapRadian(follower.pose().heading())) * 100;
+        return controller.calculate(targetHeading, angleWrapRadian(-follower.pose().heading()));
     }
 
     public double getTargetHeading(){

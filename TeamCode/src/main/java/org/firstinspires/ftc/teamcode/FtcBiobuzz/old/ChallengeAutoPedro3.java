@@ -1,37 +1,109 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.auto;
-/*
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.old;
+
+import com.pedropathing.api.Paths;
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.geometry.BezierLine;
-import com.pedropathing.geometry.Pose;
-import com.pedropathing.paths.PathChain;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-
-@Autonomous
-public class challengeAutoPedro2 extends OpMode {
+@Disabled
+public class ChallengeAutoPedro3 extends OpMode {
     ElapsedTime timer = new ElapsedTime();
-    private Follower follower;
-
     private double lastTime;
     private double targetTime;
     private boolean hasRan = false;
 
-    private DcMotor intakeMotor1;
+    private DcMotor intake;
 
-    //define paths
-    private final Pose startPose = new Pose(6,6,Math.toRadians(0));
-    private final Pose pickupPose1 = new Pose(136,6,Math.toRadians(0));
-    private final Pose alignPose1 = new Pose(118,24,Math.toRadians(0));
-    private final Pose alignPose2 = new Pose(6,24,Math.toRadians(90));
-    private final Pose pickupPose2 = new Pose(6,66,Math.toRadians(90));
-    private final Pose alignPose3 = new Pose(136,36,Math.toRadians(90));
-    private final Pose pickupPose3 = new Pose(136,66,Math.toRadians(90));
 
+
+    private Follower follower;
+    /*
+    private final PoseFactory p = PoseFactory.degrees();
+
+
+
+
+    //make Poses
+
+    private final Pose startPose = p.of(9,8.75,0);
+    private final Pose pickupPose1 = p.of(135,8.75,0);
+    private final Pose alignPose1 = p.of(118,24,0);
+    private final Pose alignPose2 = p.of(8.75,24,90);
+    private final Pose pickupPose2 = p.of(8.75,63,90);
+    private final Pose alignPose3 = p.of(135.25,36,90);
+    private final Pose pickupPose3 = p.of(135.25,63,90);
+
+
+
+
+    //create paths
+    private Path pickup1(){
+        return line(startPose,pickupPose1).tangent();
+    }
+    private Path align1(){
+        return line(pickupPose1,alignPose1).constant(0);
+    }
+    private Path align2(){
+        return line(alignPose1,alignPose2).linear(0,90);
+    }
+    private Path pickup2(){
+        return line(alignPose2,pickupPose2).tangent();
+    }
+    private Path align3(){
+        return line(pickupPose2,alignPose3).constant(90);
+    }
+    private Path pickup3(){
+        return line(alignPose3,pickupPose3).tangent();
+    }
+
+
+     */
+
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+
+    private final Pose start = poseFactory.of(9, 8.75, 0);
+    private final Pose pickup1 = poseFactory.of(135, 8.75, 0);
+    private final Pose align1 = poseFactory.of(118, 24, 0);
+    private final Pose align2 = poseFactory.of(8.75, 24, 90);
+    private final Pose pickup2 = poseFactory.of(8.75, 64, 90);
+    private final Pose align3 = poseFactory.of(135.25, 36, 90);
+    private final Pose pickup3 = poseFactory.of(135.25, 63, 90);
+
+    public Path pickup1() {
+        return Paths.line(start, pickup1).tangent();
+    }
+
+    public Path align1() {
+        return Paths.line(pickup1, align1).constant(align1);
+    }
+
+    public Path align2() {
+        return Paths.line(align1, align2).linear(align1, align2);
+    }
+
+    public Path pickup2() {
+        return Paths.line(align2, pickup2).tangent();
+    }
+
+    public Path align3() {
+        return Paths.line(pickup2, align3).constant(align3);
+    }
+
+    public Path pickup3() {
+        return Paths.line(align3, pickup3).tangent();
+    }
+
+
+
+
+    //set up state machine
     private enum RobotState{
         START,
         PICKUP1,
@@ -47,53 +119,17 @@ public class challengeAutoPedro2 extends OpMode {
     RobotState robotState = RobotState.START;
     RobotState nextState;
 
-    //create pathchain
-    private PathChain pickup1, align1, align2, pickup2, align3, pickup3;
-
-    public void buildPaths(){
-
-        pickup1 = follower.pathBuilder()
-                .addPath(new BezierLine(startPose,pickupPose1))
-                .setLinearHeadingInterpolation(startPose.getHeading(),pickupPose1.getHeading())
-                .build();
-
-        align1 = follower.pathBuilder()
-                .addPath(new BezierLine(pickupPose1,alignPose1))
-                .setLinearHeadingInterpolation(pickupPose1.getHeading(),alignPose1.getHeading())
-                .build();
-
-        align2 = follower.pathBuilder()
-                .addPath(new BezierLine(alignPose1,alignPose2))
-                .setLinearHeadingInterpolation(alignPose1.getHeading(),alignPose2.getHeading())
-                .build();
-
-        pickup2 = follower.pathBuilder()
-                .addPath(new BezierLine(alignPose2,pickupPose2))
-                .setLinearHeadingInterpolation(alignPose2.getHeading(),pickupPose2.getHeading())
-                .build();
-
-        align3 = follower.pathBuilder()
-                .addPath(new BezierLine(pickupPose2,alignPose3))
-                .setLinearHeadingInterpolation(pickupPose2.getHeading(),alignPose3.getHeading())
-                .build();
-
-        pickup3 = follower.pathBuilder()
-                .addPath(new BezierLine(alignPose3, pickupPose3))
-                .setLinearHeadingInterpolation(alignPose3.getHeading(),pickupPose3.getHeading())
-                .build();
-
-    }
 
     public void autoPathUpdate(){
         switch (robotState){
             case START:
-                intakeMotor1.setPower(1);
+                intake.setPower(1);
                 robotState = RobotState.PICKUP1;
                 break;
 
             case PICKUP1:
                 if(!hasRan){
-                    follower.followPath(pickup1, true);
+                    follower.follow(pickup1());
                     hasRan = true;
                     return;
                 }
@@ -109,7 +145,7 @@ public class challengeAutoPedro2 extends OpMode {
 
             case ALIGN1:
                 if(!hasRan){
-                    follower.followPath(align1, true);
+                    follower.follow(align1());
                     hasRan = true;
                     return;
                 }
@@ -121,13 +157,13 @@ public class challengeAutoPedro2 extends OpMode {
 
             case ALIGN2:
                 if(!hasRan){
-                    follower.followPath(align2, true);
+                    follower.follow(align2());
                     hasRan = true;
                     return;
                 }
                 if(!follower.isBusy()){
                     robotState = RobotState.PICKUP2;
-                    intakeMotor1.setPower(1);
+                    intake.setPower(1);
                     hasRan = false;
                 }
 
@@ -135,7 +171,7 @@ public class challengeAutoPedro2 extends OpMode {
 
             case PICKUP2:
                 if(!hasRan){
-                    follower.followPath(pickup2, true);
+                    follower.follow(pickup2());
                     hasRan = true;
                     return;
                 }
@@ -152,13 +188,13 @@ public class challengeAutoPedro2 extends OpMode {
 
             case ALIGN3:
                 if(!hasRan) {
-                    follower.followPath(align3, true);
+                    follower.follow(align3());
                     hasRan = true;
                     return;
                 }
                 if(!follower.isBusy()){
                     robotState = RobotState.PICKUP3;
-                    intakeMotor1.setPower(1);
+                    intake.setPower(1);
                     hasRan = false;
                 }
 
@@ -166,7 +202,7 @@ public class challengeAutoPedro2 extends OpMode {
 
             case PICKUP3:
                 if(!hasRan) {
-                    follower.followPath(pickup3, true);
+                    follower.follow(pickup3());
                     hasRan = true;
                     return;
                 }
@@ -184,7 +220,7 @@ public class challengeAutoPedro2 extends OpMode {
             case IDLE:
                 if((timer.seconds()-lastTime) >= targetTime){
                     robotState = nextState;
-                    intakeMotor1.setPower(0);
+                    intake.setPower(0);
                 }
 
                 break;
@@ -199,22 +235,20 @@ public class challengeAutoPedro2 extends OpMode {
 
     }
 
-
     @Override
     public void init() {
-        intakeMotor1 = hardwareMap.get(DcMotor.class, "intakeMotor1");
+        follower = Constants.create(hardwareMap);
+        follower.setPose(start);
+        intake = hardwareMap.get(DcMotor.class, "intakeMotor1");
 
-        follower = Constants.createFollower(hardwareMap);
-        buildPaths();
-        follower.setStartingPose(startPose);
-        telemetry.addLine("Init complete");
-        telemetry.update();
     }
+
 
     @Override
-    public void start(){
+    public void start() {
         timer.reset();
     }
+
 
     @Override
     public void loop() {
@@ -222,16 +256,14 @@ public class challengeAutoPedro2 extends OpMode {
         autoPathUpdate();
 
 
-        telemetry.addData("x",follower.getPose().getX());
-        telemetry.addData("y", follower.getPose().getY());
-        telemetry.addData("heading",follower.getPose().getHeading());
+
+        telemetry.addData("x",follower.pose().x());
+        telemetry.addData("y", follower.pose().y());
+        telemetry.addData("heading", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("Robot state", robotState);
         telemetry.addData("Time", timer.seconds());
         telemetry.update();
 
-
     }
 
 }
-
- */

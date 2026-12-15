@@ -1,12 +1,17 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms;
 
-import com.qualcomm.robotcore.hardware.Gamepad;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.ivy.commands.Commands;
 
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.InterpLUT;
 
 
 public class ShootingSystem {
+    boolean flywheelOn = false;
     boolean redAlliance = true;
+    Intake intake = new Intake();
+    Transfer transfer = new Transfer();
     FlywheelMechanism flywheel = new FlywheelMechanism();
     double [][] hivePosition = {
             {60,48}, //red lower
@@ -15,7 +20,7 @@ public class ShootingSystem {
             {84, 94} // blue upper
     };
 
-    double intakePower, servoPower, transferPower, targetFlywheelVelocity, targetVelocity = 3000;
+    double targetFlywheelVelocity, targetVelocity = 3000;
 
     double [][] flywheelLUT ={
             {0,0}
@@ -44,9 +49,6 @@ public class ShootingSystem {
         return (flywheel.getCurrentVelocity());
     }
 
-    public void setState(shooterState state){
-        this.state = state;
-    }
 
 
 
@@ -57,16 +59,12 @@ public class ShootingSystem {
 
             case IDLE:
                 targetFlywheelVelocity = 0;
-                transferPower = 0;
-                intakePower = 0;
-                servoPower = 0;
+                Scheduler.schedule(intake.off(), transfer.off());
                 break;
 
             case SPINNING_UP:
                 targetFlywheelVelocity = targetVelocity;
-                transferPower = 0;
-                intakePower = 0;
-                servoPower = 0;
+                Scheduler.schedule(intake.off(), transfer.off());
                 if(Math.abs(targetFlywheelVelocity - flywheelVelocity()) < 50 ){
                     state = shooterState.SHOOTING;
                 }
@@ -77,9 +75,7 @@ public class ShootingSystem {
             case SHOOTING:
 
                 targetFlywheelVelocity = targetVelocity;
-                transferPower = 1;
-                intakePower = 1;
-                servoPower = 1;
+                Scheduler.schedule(intake.in(),intake.slow(), transfer.in(), transfer.fast());
                 if( Math.abs(targetFlywheelVelocity - flywheelVelocity()) > 50){
                     state = shooterState.SPINNING_UP;
                 }
@@ -111,41 +107,38 @@ public class ShootingSystem {
     }
 
 
-    public void update(Gamepad gamepad, double x, double y){
+    public Command on(){
+        return Commands.instant(() -> flywheelOn = true);
+    }
+
+    public Command off(){
+        return Commands.instant(() -> flywheelOn = false);
+    }
 
 
-        // Uncomment this once you add real {distance, velocity} pairs to flywheelLUT
-        // if(gamepad.b){
-        //     targetVelocity = interpLUT.interpolateLUT(flywheelLUT, calculateDistance(x,y));
-        // }
 
 
-        if((gamepad.b || gamepad.a) && state == shooterState.IDLE){
+
+
+    public void periodic(){
+
+        if(flywheelOn && (state == shooterState.IDLE)){
             state = shooterState.SPINNING_UP;
         }
-        else if(!(gamepad.b || gamepad.a)){
+        else if(!flywheelOn) {
             state = shooterState.IDLE;
         }
 
-
+        flywheel.runPedroFlywheel(0.0002,0.0002,targetFlywheelVelocity);
         runShooter();
-        flywheel.runPedroFlywheel(0.0001,0.0002,targetFlywheelVelocity);
-        //flywheel.runFlywheelController(targetFlywheelVelocity,kV,0,0);
 
     }
 
-    public void updateAuto(){
-        runShooter();
-        flywheel.runPedroFlywheel(0.0001 ,0.0002,targetFlywheelVelocity);
-    }
 
-    public double intakePower(){
-        return intakePower;
-    }
 
-    public double transferPower(){
-        return transferPower;
-    }
+
+
+
 
     public double getTargetFlywheelVelocity(){
         return targetFlywheelVelocity;
@@ -155,13 +148,14 @@ public class ShootingSystem {
     public double getTargetVelocity(){
         return targetVelocity;
     }
-    public double getServoPower(){
-        return  servoPower;
-    }
+
 
     public shooterState getState(){return state;}
 
 
+    public double getCurFlywheelVelocity(){
+        return flywheel.getCurrentVelocity();
+    }
 
 
 

@@ -1,16 +1,20 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.teleop;
 
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL1;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.INTAKE;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.TRANSFER_MOTOR;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.TRANSFER_SERVO;
 
 import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.Transfer;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants;
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.Drivetrain;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.ShootingSystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -31,14 +35,14 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
  */
 @TeleOp
 public class ReloadedTeleop extends OpMode {
+    Intake intake = new Intake();
+    Transfer transfer = new Transfer();
     Drivetrain drivetrain = new Drivetrain(false);
     ShootingSystem shootingSystem = new ShootingSystem();
     BotConstants botConstants = new BotConstants();
     boolean hasPressed = false;
     Follower follower;
 
-    double intakePower = 0;
-    double transferPower = 0;
     private double[] stepSizes = {5,10,50,100};
     private int stepIndex = 0;
     @Override
@@ -50,10 +54,14 @@ public class ReloadedTeleop extends OpMode {
         telemetry.addLine("init complete");
     }
 
-
+    @Override
+    public void start() {
+        Scheduler.reset();
+    }
 
     @Override
     public void loop() {
+        Scheduler.execute();
         follower.update();
 
         Pose pose = follower.pose();
@@ -87,30 +95,43 @@ public class ReloadedTeleop extends OpMode {
 
 
         if(gamepad1.left_bumper){
-            intakePower = -0.5;
+            intake.intakeOut();
+            intake.intakeSlow();
+            transfer.out();
+            transfer.slow();
         }
         else if(gamepad1.right_bumper){
-            intakePower = 1;
+            intake.intakeIn();
+            intake.intakeFast();
+            transfer.idle();
         }
         else {
-            intakePower = shootingSystem.intakePower();
+            Scheduler.schedule(intake.off().setPriority(-1));
+        }
+
+        if(gamepad1.a){
+            Scheduler.schedule(shootingSystem.on());
+        }
+        else {
+            Scheduler.schedule(shootingSystem.off());
         }
 
 
 
 
 
-        double transferPower = gamepad1.x ? -1: shootingSystem.transferPower();
-        double servoPower = shootingSystem.getServoPower();
 
-        INTAKE.setPower(intakePower);
-        TRANSFER_MOTOR.setPower(transferPower);
-        TRANSFER_SERVO.setPower(servoPower);
+
+
+
 
 
 
         drivetrain.driverControlled(gamepad1);
-        shootingSystem.update(gamepad1,pose.x(), pose.y());
+        intake.periodic();
+        transfer.periodic();
+        shootingSystem.periodic();
+
 
 
 
@@ -120,9 +141,8 @@ public class ReloadedTeleop extends OpMode {
         telemetry.addData("y", pose.y());
         telemetry.addData("heading", Math.toDegrees(pose.heading()));
         telemetry.addData("step size", stepSizes[stepIndex]);
-        telemetry.addData("transfer power", transferPower);
-        telemetry.addData("Servo power", servoPower);
         telemetry.addData("Target flywheel velocity", shootingSystem.getTargetVelocity());
+        telemetry.addData("Flywheel velocity", shootingSystem.getCurFlywheelVelocity());
         telemetry.update();
 
 

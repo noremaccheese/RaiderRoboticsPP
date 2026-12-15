@@ -1,13 +1,13 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.shooterMath;
 
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo.BOT_HEADING;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo.BOT_X;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo.BOT_Y;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo.OMEGA;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo.VELOCITY_X;
-import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo.VELOCITY_Y;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo.BOT_HEADING;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo.BOT_X;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo.BOT_Y;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo.OMEGA;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo.VELOCITY_X;
+import static org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo.VELOCITY_Y;
 
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo;
 
 public class TurretSOTM {
 

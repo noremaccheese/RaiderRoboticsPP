@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math;
 
-import org.apache.commons.math3.fitting.PolynomialCurveFitter;
-import org.apache.commons.math3.fitting.WeightedObservedPoints;
-
 public class InterpLUT {
 
     LinearInterpolation interpolator = new LinearInterpolation();

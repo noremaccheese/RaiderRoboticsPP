@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.FtcBiobuzz.auto;
+package org.firstinspires.ftc.teamcode.FtcBiobuzz.old;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.INTAKE;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.TRANSFER_MOTOR;
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.TRANSFER_SERVO;
@@ -6,6 +6,8 @@ import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.TRANSF
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.behaviors.EndCondition;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -68,15 +70,14 @@ public class OneTipTopRed extends OpMode {
     public void autoPathUpdate(){
         switch (robotState){
             case SHOOT:
-                if(shootingSystem.getState() == ShootingSystem.shooterState.IDLE){
-                    shootingSystem.setState(ShootingSystem.shooterState.SPINNING_UP);
+                if(!hasRan){
+                    hasRan = true;
                 }
-                shootingSystem.updateAuto();
+
 
 
                 if(timer.seconds() >= 5){
-                    shootingSystem.setState(ShootingSystem.shooterState.IDLE);
-                    shootingSystem.updateAuto();
+                    hasRan = false;
                     robotState = RobotState.PARK;
                 }
 
@@ -87,7 +88,8 @@ public class OneTipTopRed extends OpMode {
                     follower.follow(parkPath());
                     hasRan = true;
                 }
-
+                break;
+                
 
         }
 
@@ -129,9 +131,6 @@ public class OneTipTopRed extends OpMode {
         follower.update();
         autoPathUpdate();
 
-        INTAKE.setPower(shootingSystem.intakePower());
-        TRANSFER_SERVO.setPower(shootingSystem.getServoPower());
-        TRANSFER_MOTOR.setPower(shootingSystem.transferPower());
 
 
         telemetry.addData("x",follower.pose().x());

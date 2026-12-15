@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.FtcBiobuzz.util.math.shooterMath;
 
 import static org.firstinspires.ftc.teamcode.FtcBiobuzz.util.BotConstants.FLYWHEEL_CIRCUMFERENCE;
 
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.util.OdoInfo;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.old.OdoInfo;
 
 public class ProjectileMath {
 

@@ -6,7 +6,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.mechanisms.Drivetrain;
+import org.firstinspires.ftc.teamcode.FtcBiobuzz.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 /**
